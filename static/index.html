@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image Restoration</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-texture"></div>
+
+    <div class="lang-switch">
+        <button onclick="setLanguage('en')" class="lang-btn" id="btn-en">EN</button>
+        <span class="sep">|</span>
+        <button onclick="setLanguage('tr')" class="lang-btn" id="btn-tr">TR</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Imagin<span class="highlight">Restore</span></h1>
+            <p data-i18n="subtitle">Bring your old memories back to life with Pix2Pix AI.</p>
+        </header>
+
+        <main>
+            <div class="upload-section" id="upload-area">
+                <div class="icon-container">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 16L12 8" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M9 11L12 8 15 11" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M8 16H16" stroke="white" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path
+                            d="M3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12Z"
+                            stroke="white" stroke-width="2" />
+                    </svg>
+                </div>
+                <h3 data-i18n="upload_title">Upload or Drag & Drop</h3>
+                <p data-i18n="upload_desc">Supports JPG, PNG</p>
+                <input type="file" id="file-input" accept="image/*" hidden>
+                <button class="btn-primary" onclick="document.getElementById('file-input').click()"
+                    data-i18n="select_btn">Select
+                    Photo</button>
+            </div>
+
+            <div class="preview-section hidden" id="preview-section">
+                <div class="image-card" id="input-card">
+                    <div class="card-header" data-i18n="original">Original</div>
+                    <img id="input-image" src="" alt="Original">
+                </div>
+
+                <div class="arrow-divider">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </div>
+
+                <div class="image-card" id="output-card">
+                    <div class="card-header"><span data-i18n="restored">Restored</span>
+                        <span class="loading-spinner hidden" id="spinner"></span>
+                    </div>
+                    <div id="result-placeholder">
+                        <span class="loader" data-i18n="processing">Processing...</span>
+                    </div>
+                    <img id="output-image" src="" alt="Restored" class="hidden">
+                    <a id="download-btn" class="download-link hidden" download="restored.jpg"
+                        data-i18n="download">Download</a>
+                </div>
+            </div>
+
+            <div class="controls hidden" id="controls">
+                <button class="btn-secondary" id="reset-btn" data-i18n="upload_new">Upload New</button>
+            </div>
+        </main>
+
+        <!-- <footer>
+            <p>Powered by PyTorch & FastAPI</p>
+        </footer> -->
+    </div>
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox hidden">
+        <span class="close-btn">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Full Size">
+            <div id="magnifier-lens" class="magnifier hidden"></div>
+        </div>
+    </div>
+    <div id="checkpoint-info" class="checkpoint-display hidden"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
